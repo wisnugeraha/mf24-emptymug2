@@ -15,6 +15,7 @@ The line is a single line of at most 160 characters, validated before writing.
 ```sh
 python3 main.py            # writes /output/entry.txt
 python3 main.py ./out      # writes ./out/entry.txt
+python3 main.py ./out.txt  # writes exactly that file
 OUTPUT_DIR=./out python3 main.py
 ```
 

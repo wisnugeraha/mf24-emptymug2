@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Write one text message from an empty mug at 3 PM to entry.txt."""
+"""Write one text message from an empty mug at 3 PM to entry.txt.
+
+Output path precedence: argv[1] (a .txt file, or a directory to hold
+entry.txt), then $OUTPUT_DIR/entry.txt, then /output/entry.txt.
+The message is validated as a single line of 1-160 characters first.
+"""
 import os
 import sys
 from pathlib import Path
@@ -22,6 +27,7 @@ def output_path() -> Path:
 
 def main() -> None:
     assert LINE.strip(), "entry must not be only whitespace"
+    assert LINE == LINE.strip(), "entry must not have surrounding whitespace"
     assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
     assert 1 <= len(LINE) <= 160, f"entry must be 1-160 chars, got {len(LINE)}"
     path = output_path()
